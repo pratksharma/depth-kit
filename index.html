@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepthKit - Visual Design Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="logo-section">
+                <h1 class="app-title">DepthKit</h1>
+                <span class="tagline">DOM-Only Visual Design Editor</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stats">
+                <span class="stat-label">Elements:</span>
+                <span id="elementCount" class="stat-value">0</span>
+            </div>
+        </div>
+        <div class="toolbar-center">
+            <div class="button-group">
+                <button id="deleteBtn" class="toolbar-btn danger-btn" title="Delete Selected (Del)" disabled>
+                    <i class="fa-solid fa-trash btn-icon"></i>
+                    <span class="btn-label">Delete</span>
+                </button>
+                <button id="clearAllBtn" class="toolbar-btn danger-btn" title="Clear All Elements">
+                    <i class="fa-solid fa-ban btn-icon"></i>
+                    <span class="btn-label">Clear All</span>
+                </button>
+            </div>
+        </div>
+        <div class="toolbar-right">
+            <div class="zoom-controls">
+                <span class="zoom-label">Zoom:</span>
+                <button id="zoomOutBtn" class="zoom-btn" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                <span id="zoomLevel" class="zoom-value">100%</span>
+                <button id="zoomInBtn" class="zoom-btn" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                <button id="zoomResetBtn" class="zoom-btn" title="Reset Zoom"><i
+                        class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            <div class="divider"></div>
+            <button id="exportJsonBtn" class="toolbar-btn export-btn" title="Export as JSON">
+                <i class="fa-solid fa-file-code btn-icon"></i>
+                <span class="btn-label">JSON</span>
+            </button>
+            <button id="exportHtmlBtn" class="toolbar-btn export-btn" title="Export as HTML">
+                <i class="fa-brands fa-html5 btn-icon"></i>
+                <span class="btn-label">HTML</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Layers Panel -->
+        <div class="side-panel layers-panel">
+            <div class="panel-header">
+                <h3>Layers</h3>
+                <span class="panel-subtitle">Manage element order</span>
+            </div>
+            <div id="layersList" class="layers-list">
+                <div class="empty-state" id="layersEmpty">
+                    <div class="empty-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <p>No elements yet</p>
+                    <small>Add rectangles or text to get started</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas -->
+        <div class="canvas-container">
+            <div id="canvas" class="canvas">
+                <!-- Design elements will be added here -->
+            </div>
+        </div>
+
+        <!-- Properties Panel -->
+        <div class="side-panel properties-panel">
+            <div class="panel-header">
+                <h3>Properties</h3>
+                <span class="panel-subtitle">Edit selected element</span>
+            </div>
+            <div id="propertiesContent" class="properties-content">
+                <div class="no-selection">
+                    <div class="empty-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <p>No selection</p>
+                    <small>Click an element to edit its properties</small>
+                </div>
+                <div id="propertiesForm" class="properties-form" style="display: none;">
+                    <div class="section-title">Dimensions</div>
+                    <div class="property-grid-compact">
+                        <div class="compact-input-group">
+                            <label for="propX" class="compact-label">X</label>
+                            <input type="number" id="propX" class="compact-input">
+                        </div>
+                        <div class="compact-input-group">
+                            <label for="propY" class="compact-label">Y</label>
+                            <input type="number" id="propY" class="compact-input">
+                        </div>
+                        <div class="compact-input-group">
+                            <label for="propWidth" class="compact-label">W</label>
+                            <input type="number" id="propWidth" class="compact-input" min="20">
+                        </div>
+                        <div class="compact-input-group">
+                            <label for="propHeight" class="compact-label">H</label>
+                            <input type="number" id="propHeight" class="compact-input" min="20">
+                        </div>
+                    </div>
+
+                    <div class="section-title">Transform</div>
+                    <div class="property-row">
+                        <div class="property-group">
+                            <label for="propRotation">Rotation</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="propRotation" class="property-input">
+                                <span class="unit">°</span>
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label for="propBorderRadius">Radius</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="propBorderRadius" class="property-input" min="0">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Appearance</div>
+                    <div class="property-group">
+                        <label for="propBgColor">Background</label>
+                        <div class="color-input-group">
+                            <input type="color" id="propBgColor" class="color-picker">
+                            <input type="text" id="propBgColorText" class="color-text" placeholder="#18181b">
+                        </div>
+                    </div>
+
+                    <div class="property-group" id="textColorGroup" style="display: none;">
+                        <label for="propTextColor">Text Color</label>
+                        <div class="color-input-group">
+                            <input type="color" id="propTextColor" class="color-picker">
+                            <input type="text" id="propTextColorText" class="color-text" placeholder="#fafafa">
+                        </div>
+                    </div>
+
+                    <div class="property-group" id="textContentGroup" style="display: none;">
+                        <label for="propTextContent">Content</label>
+                        <textarea id="propTextContent" class="property-input" rows="4"
+                            placeholder="Enter text content..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Dock (Figma-style) -->
+    <div class="floating-dock" aria-label="Element creation dock">
+        <button id="addRectBtn" class="dock-btn" title="Add Rectangle (R)">
+            <i class="fa-regular fa-square dock-icon"></i>
+            <span class="dock-label">Rectangle</span>
+        </button>
+        <button id="addTextBtn" class="dock-btn" title="Add Text (T)">
+            <i class="fa-solid fa-font dock-icon"></i>
+            <span class="dock-label">Text</span>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
