@@ -6,6 +6,8 @@ A powerful DOM-only visual design editor built with vanilla JavaScript, featurin
 
 DepthKit combines the elegance of modern design systems with the power of vanilla JavaScript. Built with a professional Zinc color palette and featuring a Figma-style floating dock, it delivers a premium user experience without any framework dependencies.
 
+![DepthKit Preview](assets/preview.png)
+
 ## 🎨 Features
 
 ### Element Creation
